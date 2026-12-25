@@ -1,0 +1,13 @@
+config ota 'main'
+	# GitHub "owner/name" to update from; empty: the repository that built
+	# the running image (OTA_REPO in /etc/r3p/build-info)
+	option repo ''
+	# usign public key used when releases are signed with sha256sums.sig
+	option pubkey '/etc/r3p/release.pub'
+	# 'stable': releases not marked as pre-release; 'testing': all of them
+	option channel 'testing'
+	# '0': require a valid usign signature against pubkey (recommended)
+	option allow_unsigned '0'
+	# '1': the Dashboard says when a newer release is out (looked up at most
+	# every 6 hours, when the Dashboard is opened)
+	option notify '1'

@@ -1,0 +1,30 @@
+# Minimal Xiaomi Mi Router 3 Pro (R3P) profile
+# Clean OpenWrt with modern Footstrap theme, Dashboard, HTTPS, BBR + FQ pacing,
+# and signed OTA updates (no PassWall / Cloudflared / DDNS).
+
+# LuCI UI
+luci
+luci-ssl
+luci-theme-footstrap
+luci-mod-dashboard
+luci-app-firewall
+luci-app-package-manager
+luci-proto-ppp
+luci-proto-ipv6
+
+# OTA Firmware Update dependencies
+curl
+ca-bundle
+usign
+jsonfilter
+ucode
+ucode-mod-fs
+
+# Network performance (BBR + FQ pacing)
+kmod-tcp-bbr
+kmod-sched
+tc-tiny
+
+# System utilities
+uboot-envtools
+ubi-utils

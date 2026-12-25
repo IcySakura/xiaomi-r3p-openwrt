@@ -1,0 +1,3 @@
+# kept across firmware updates: the update history and OTA config
+/etc/r3p-ota/
+/etc/config/r3p-ota

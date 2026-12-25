@@ -1,0 +1,21 @@
+{
+	"luci-app-r3p-ota": {
+		"description": "Grant access to firmware updates (r3p-ota)",
+		"read": {
+			"file": {
+				"/usr/sbin/r3p-ota status": [ "exec" ],
+				"/usr/sbin/r3p-ota list": [ "exec" ],
+				"/usr/sbin/r3p-ota check": [ "exec" ],
+				"/usr/sbin/r3p-ota notice": [ "exec" ],
+				"/usr/sbin/r3p-ota details *": [ "exec" ]
+			},
+			"uci": [ "r3p-ota" ]
+		},
+		"write": {
+			"file": {
+				"/usr/sbin/r3p-ota start *": [ "exec" ]
+			},
+			"uci": [ "r3p-ota" ]
+		}
+	}
+}

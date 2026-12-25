@@ -1,0 +1,78 @@
+# Full Xiaomi Mi Router 3 Pro (R3P) router profile
+# Replaces dnsmasq with dnsmasq-full for PassWall nftset DNS,
+# uses the modern Footstrap theme + OpenWrt Dashboard, and bakes in
+# PassWall, Cloudflared, DDNS, BBR + FQ pacing, and signed OTA updates.
+
+# Replace base dnsmasq with dnsmasq-full
+-dnsmasq
+dnsmasq-full
+
+# LuCI UI (modern Footstrap theme + Dashboard + HTTPS)
+luci
+luci-ssl
+luci-theme-footstrap
+luci-mod-dashboard
+luci-app-firewall
+luci-app-package-manager
+luci-proto-ppp
+luci-proto-ipv6
+
+# OTA Firmware Update dependencies (r3p-ota files are overlaid directly)
+curl
+ca-bundle
+usign
+jsonfilter
+ucode
+ucode-mod-fs
+
+# Cloudflare Tunnel
+cloudflared
+luci-app-cloudflared
+
+# Dynamic DNS (Cloudflare + HE.net / standard services)
+ddns-scripts
+ddns-scripts-cloudflare
+ddns-scripts-services
+luci-app-ddns
+
+# PassWall + core backends & geodata
+luci-app-passwall
+chinadns-ng
+dns2socks
+geoview
+xray-core
+xray-plugin
+sing-box
+microsocks
+v2ray-geoip
+v2ray-geosite
+tcping
+ip-full
+bind-host
+resolveip
+unzip
+coreutils
+coreutils-base64
+coreutils-nohup
+coreutils-timeout
+
+# Kernel modules for TPROXY / socket / TUN / diagnostics
+kmod-nft-socket
+kmod-nft-tproxy
+kmod-nf-socket
+kmod-nf-tproxy
+kmod-tun
+kmod-inet-diag
+kmod-netlink-diag
+
+# Network performance (BBR + FQ pacing)
+kmod-tcp-bbr
+kmod-sched
+tc-tiny
+
+# System / NAND / troubleshooting utilities
+uboot-envtools
+ubi-utils
+openssl-util
+libopenssl-conf
+tcpdump

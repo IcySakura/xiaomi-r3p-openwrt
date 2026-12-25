@@ -1,0 +1,13 @@
+{
+	"admin/system/r3p-ota": {
+		"title": "Firmware Update",
+		"order": 75,
+		"action": {
+			"type": "view",
+			"path": "r3p-ota"
+		},
+		"depends": {
+			"acl": [ "luci-app-r3p-ota" ]
+		}
+	}
+}

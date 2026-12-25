@@ -1,0 +1,17 @@
+#!/bin/sh
+# Only migrate LuCI theme to Footstrap if the configured theme is unset
+# or points to a theme that is not installed in this image.
+# Never touch network, firewall, dropbear, ddns, cloudflared, or passwall.
+
+if uci -q get luci.main >/dev/null 2>&1; then
+	cur=$(uci -q get luci.main.mediaurlbase)
+	cur_name=${cur##*/}
+	if [ -z "$cur" ] || [ ! -d "/www/luci-static/$cur_name" ]; then
+		if [ -d "/www/luci-static/footstrap" ]; then
+			uci set luci.main.mediaurlbase='/luci-static/footstrap'
+			uci commit luci
+		fi
+	fi
+fi
+
+exit 0
