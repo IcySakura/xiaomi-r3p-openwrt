@@ -53,10 +53,15 @@ IB_DIR=${IB_DIR:-$BUILD_DIR/$IB_NAME}
 
 mkdir -p "$BUILD_DIR" "$OUT"
 
+fetch() {
+	curl -fsSL --connect-timeout 30 --retry 5 --retry-all-errors --retry-delay 5 \
+		-o "$2" "$1"
+}
+
 if [ ! -d "$IB_DIR" ] || [ ! -f "$IB_DIR/Makefile" ]; then
 	echo ">>> Downloading OpenWrt ${OPENWRT_VERSION} Image Builder (${OPENWRT_TARGET})"
-	curl -fsSL "$IB_URL/sha256sums" -o "$BUILD_DIR/sha256sums"
-	curl -fsSL "$IB_URL/$IB_ARCHIVE" -o "$BUILD_DIR/$IB_ARCHIVE"
+	fetch "$IB_URL/sha256sums" "$BUILD_DIR/sha256sums"
+	fetch "$IB_URL/$IB_ARCHIVE" "$BUILD_DIR/$IB_ARCHIVE"
 	(cd "$BUILD_DIR" && grep " \*\{0,1\}${IB_ARCHIVE}\$" sha256sums | sha256sum -c -)
 	tar --zstd -xf "$BUILD_DIR/$IB_ARCHIVE" -C "$BUILD_DIR"
 	IB_DIR="$BUILD_DIR/$IB_NAME"
@@ -75,8 +80,8 @@ APK_BIN="$IB_DIR/staging_dir/host/bin/apk"
 PW_TMP=$(mktemp -d)
 trap 'rm -rf "$PW_TMP"' EXIT
 echo ">>> Verifying PassWall ${PASSWALL_SERIES} (${PASSWALL_ARCH}) APK feed signatures"
-curl -fsSL "$PW_LUCI_URL" -o "$PW_TMP/passwall_luci.adb"
-curl -fsSL "$PW_PKGS_URL" -o "$PW_TMP/passwall_packages.adb"
+fetch "$PW_LUCI_URL" "$PW_TMP/passwall_luci.adb"
+fetch "$PW_PKGS_URL" "$PW_TMP/passwall_packages.adb"
 "$APK_BIN" --keys-dir "$TOP/keys" --no-logfile verify "$PW_TMP/passwall_luci.adb"
 "$APK_BIN" --keys-dir "$TOP/keys" --no-logfile verify "$PW_TMP/passwall_packages.adb"
 

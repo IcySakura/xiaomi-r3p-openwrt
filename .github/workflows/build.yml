@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            curl zstd python3 tar file make gawk gcc bzip2 unzip rsync wget fakeroot
+            curl zstd python3 tar file make gawk gcc g++ bzip2 unzip rsync wget fakeroot patch diffutils perl squashfs-tools
 
       - name: Check out
         uses: actions/checkout@v6
