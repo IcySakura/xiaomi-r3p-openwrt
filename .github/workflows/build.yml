@@ -42,7 +42,7 @@ jobs:
             curl zstd python3 tar file make gawk gcc bzip2 unzip rsync wget fakeroot
 
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 

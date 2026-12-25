@@ -1,5 +1,8 @@
 # OpenWrt for the Xiaomi Mi Router 3 Pro (R3P)
 
+> [!CAUTION]
+> This repository is **AI-assisted** and has undergone only **limited human review**. Inspect changes and test carefully before flashing.
+
 Automated, reproducible **OpenWrt `25.12.x`** firmware builds for the **Xiaomi Mi Router 3 Pro** (`xiaomi,mi-router-3-pro`, `ramips/mt7621`), built via the official OpenWrt Image Builder with signed releases and an in-LuCI **Firmware Update** page (`System → Firmware Update`).
 
 > [!WARNING]
